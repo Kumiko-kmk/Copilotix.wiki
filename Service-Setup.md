@@ -1,49 +1,58 @@
-# 配置解析与翻译服务
+# 配置解析、翻译与问答服务
 
-Copilotix 不提供或代付第三方 API 凭据。服务的额度、费用、地区限制及数据处理方式以服务商当前说明为准。
+**适用版本：1.1.0。** Copilotix 不提供或代付第三方 API 凭据；额度、费用、模型权限和数据处理条款以服务商当前说明为准。
 
-## MinerU：PDF 解析（必需）
+## MinerU：PDF 在线解析
 
-1. 在 [MinerU Token 管理页](https://mineru.net/apiManage/token) 注册或登录并申请 Token。
-2. 打开 Copilotix「设置 → 服务连接 → MinerU」，只粘贴 Token 本身，不要加 `Bearer` 或其他前缀。
+1. 登录 [MinerU Token 管理页](https://mineru.net/apiManage/token)申请 Token。
+2. 在「设置 → 服务连接 → MinerU」粘贴 Token 本身，不加 `Bearer` 前缀。
 3. 点击「测试连接」，成功后点击「保存全部更改」。
-4. 确认凭据状态为已验证后，再创建解析任务。
+4. 确认已验证，再创建解析任务。
 
-Copilotix 使用 MinerU 在线 v4 API 解析 PDF；不包含本地解析模型。解析时 PDF 会上传至 MinerU 提供的地址。
+解析使用 MinerU 在线 v4 API，PDF 会上传至其提供的地址；安装包不含本地解析模型。
 
-## 中文翻译服务
+![PDF 解析为 Markdown、图片和来源定位信息](https://raw.githubusercontent.com/Kumiko-kmk/Copilotix/master/docs/images/pdf-structure-source.png)
 
-翻译服务可按需配置。启用的服务会按设置顺序尝试；失败时可能回退到下一个已启用来源。只希望向特定服务发送文本时，请关闭其他翻译来源并保存设置。
+*处理流程示意图：内容块保留页码、坐标框及来源信息。这是概念图，实际界面见阅读工作台指南。*
 
-| 服务 | 用途 | 凭据与接入 |
+## 翻译来源与问答模型
+
+| 服务 | 翻译选择项 | 论文问答选择项 |
 | --- | --- | --- |
-| Qwen / 千问 | 中文翻译 | 阿里云百炼 API Key；当前模型 `qwen-mt-plus` |
-| DeepSeek | 中文翻译 | DeepSeek API Key；当前模型 `deepseek-flash` |
-| Bing | 翻译及回退 | 应用内无需填写 Key，依赖第三方网页接口 |
-| 腾讯 TranSmart | 翻译及回退 | 应用内无需填写 Key，依赖第三方网页接口 |
+| Qwen／千问 | `qwen-mt-plus` | `qwen-plus`、`qwen3.8-flash`、`qwen3.8-max` |
+| DeepSeek | `deepseek-flash` | `deepseek-flash`、`deepseek-v4-pro` |
+| Bing | 应用内无需 Key 的网页翻译 | 不支持 |
+| 腾讯 TranSmart | 应用内无需 Key 的网页翻译 | 不支持 |
 
-Bing 与 TranSmart 的可用性受第三方网页接口影响；更可控的体验可配置 Qwen 或 DeepSeek。翻译请求会将相关文本发送给实际调用的服务。
+表中是 **1.1.0 内置选项**，不是对服务端可用性的保证；实际调用取决于账号、地域、额度与服务商当前模型列表。当前版本不接受自定义模型名称。旧自定义选择回退到预设，历史对话保留。
 
 ### Qwen
 
-1. 登录[阿里云百炼控制台](https://bailian.console.aliyun.com/)并开通相应服务。
-2. 在 API Key 管理中创建凭据，并确认其适用于北京地域及当前 DashScope 地址。
-3. 确认业务空间和权限允许调用 `qwen-mt-plus`。
-4. 在 Copilotix 的 Qwen 卡片填入 Key，测试连接后保存。
-
-当前接入地址为 `https://dashscope.aliyuncs.com/compatible-mode/v1`。不同地域的 Key 与接入域名可能不兼容；请以[百炼 API Key 文档](https://help.aliyun.com/zh/model-studio/get-api-key)为准。
+1. 在[阿里云百炼控制台](https://bailian.console.aliyun.com/)开通服务并创建 API Key。
+2. 当前应用地址为 `https://dashscope.aliyuncs.com/compatible-mode/v1`，对应北京地域。地域不同的 Key、域名和模型列表不能混用，见[官方 API Key 文档](https://help.aliyun.com/zh/model-studio/get-api-key)。
+3. 确认业务空间和权限支持所选翻译／问答模型。
+4. 填入 Qwen 服务卡片，测试连接后保存。
 
 ### DeepSeek
 
-1. 在 [DeepSeek 开放平台](https://platform.deepseek.com/)注册或登录。
-2. 在 [API Keys 页面](https://platform.deepseek.com/api_keys)创建 Key。
-3. 检查账号余额与模型调用权限。
-4. 在 Copilotix 的 DeepSeek 卡片填入 Key，测试连接后保存。
+1. 在 [DeepSeek 开放平台](https://platform.deepseek.com/api_keys)创建 API Key。
+2. 确认余额与调用权限。
+3. 填入 DeepSeek 卡片，测试连接后保存。
 
-当前接入使用 `https://api.deepseek.com` 和 `deepseek-flash`；详见[官方文档](https://api-docs.deepseek.com/zh-cn/)。
+当前应用地址为 `https://api.deepseek.com`，服务细节见[官方文档](https://api-docs.deepseek.com/zh-cn/)。
 
-## 验证、保存与凭据安全
+### Bing／TranSmart
 
-「测试连接」成功后仍需选择「保存全部更改」。Copilotix 会验证候选凭据，将有效凭据保存在 Windows 凭据存储中；界面只显示掩码和验证状态。单个字段失败时，按字段提示修正，不要把真实 Token 或 Key 发到 Issue、截图或聊天中。
+可用于翻译与回退，应用内无需填写 Key，但仍需网络，且依赖第三方网页接口。它们不提供论文问答功能。
 
-服务地址及模型由当前版本固定。不要将一家服务的 Key 填入另一家的设置项。文库备份不包含系统凭据；重新安装或在另一台电脑恢复文库后，需要重新配置服务凭据。
+## 启用、顺序与共用凭据
+
+在「设置 → 模型设置」启用需要的翻译服务，并设置顺序。默认 **Qwen → DeepSeek → Bing → TranSmart**，跳过未启用或没有有效凭据的 Qwen／DeepSeek；失败可能回退到后续已启用来源。只希望向指定来源发送文本时，请关闭其他来源并保存。
+
+问答共用相应服务在「服务连接」中保存的 API 凭据，默认沿用翻译服务商，面板可选择已启用的 Qwen／DeepSeek 与独立问答模型。切换问答模型不修改翻译模型。服务未启用、凭据无效或未保存时，问答会提示前往设置。
+
+## 验证与保存
+
+「测试连接」成功不等于已保存，仍需点击「保存全部更改」。单个字段失败时按提示修正。凭据保存在 Windows 系统凭据存储中，不写入论文 `chat/`，也不包含在文库备份里。
+
+问答首次发送还需确认接收服务与数据范围；更换接收服务可能需要再次确认。操作见[论文 AI 问答](https://github.com/Kumiko-kmk/Copilotix/wiki/Paper-AI-Chat)。公开反馈和截图只保留掩码及脱敏错误。
