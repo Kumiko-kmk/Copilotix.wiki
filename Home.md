@@ -6,9 +6,9 @@ Copilotix 將 PDF 解析、中文翻譯、原文對照與論文 AI 問答放進�
 
 [下載 1.1.0](https://github.com/Kumiko-kmk/Copilotix/releases/tag/desktop-v1.1.0) · [完整更新說明](https://github.com/Kumiko-kmk/Copilotix/blob/master/docs/releases/1.1.0.zh-TW.md) · [倉庫 README](https://github.com/Kumiko-kmk/Copilotix#readme)
 
-![PDF 與正體中文 Markdown 對照](https://raw.githubusercontent.com/Kumiko-kmk/Copilotix/master/docs/images/screenshots/reader.png)
+![PDF 與原文對照](https://raw.githubusercontent.com/Kumiko-kmk/Copilotix/master/docs/images/screenshots/reader.png)
 
-*獨立示例文庫中的《Attention Is All You Need》。這是實際執行截圖；譯文展示閱讀功能，閱讀時仍需核對原文。*
+*獨立測試文庫的正體中文畫面。*
 
 ## 從這裡開始
 
