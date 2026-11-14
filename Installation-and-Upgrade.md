@@ -4,7 +4,7 @@
 
 ## 下載與校驗
 
-從 [1.1.0 Release](https://github.com/Kumiko-kmk/Copilotix/releases/tag/desktop-v1.1.0) 下載以下任一種：
+舊版安裝包已暫停公開下載。以下是 1.1.0 原先提供的檔案。 [1.1.0 版本說明](https://github.com/Kumiko-kmk/Copilotix/blob/master/docs/releases/1.1.0.zh-TW.md)
 
 | 檔案 | 用途 |
 | --- | --- |
@@ -15,7 +15,7 @@
 
 > **1.1.0 經維護者授權以未簽章形式釋出。** Windows 可能提示釋出者未知；請確認來源是本倉庫 Release，並核對校驗檔案。後續版本仍須遵守正式簽章要求。
 
-在下載目錄開啟 PowerShell，計算下載檔案的雜湊並與同頁 `SHA256SUMS.txt` 對比：
+若已保留檔案和對應的 `SHA256SUMS.txt`，可在所在資料夾開啟 PowerShell，比對兩者的雜湊：
 
 ```powershell
 Get-FileHash .\setup.exe -Algorithm SHA256
